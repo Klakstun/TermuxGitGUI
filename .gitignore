@@ -18,6 +18,7 @@ captures/
 .cxx/
 
 # Generated
+*.bak
 *.apk
 *.aab
 *.ap_
