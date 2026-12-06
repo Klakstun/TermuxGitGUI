@@ -23,14 +23,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # 仓库里没有 gradlew，由 Action 直接安装 Gradle（AGP 8.2.2 要求 8.2+）
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
-
-      - name: Grant execute permission for gradlew
-        run: chmod +x ./gradlew
+        with:
+          gradle-version: '8.2'
 
       - name: Build release APK
-        run: ./gradlew assembleRelease --no-daemon
+        run: gradle assembleRelease --no-daemon
 
       - name: Rename APK
         run: |
